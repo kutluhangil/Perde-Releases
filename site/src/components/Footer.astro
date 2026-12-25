@@ -3,17 +3,20 @@
 import Icon from './Icon.astro';
 import { accent } from '../lib/accent';
 import { t, type Lang } from '../i18n';
+import { pagePath } from '../i18n/pages';
 import { downloadUrl, issuesPage, releasesPage, repo } from '../data/release';
 
 interface Props {
   lang: Lang;
+  /** Alt sayfada kapanış çağrısı olmadan yalnız bağlantılar ve notlar. */
+  compact?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, compact } = Astro.props;
 const d = t(lang);
 ---
 
-<footer class="end">
-  <section class="closing wrap" aria-labelledby="cta-title">
+<footer class:list={["end", { compact }]}>
+  {!compact && <section class="closing wrap" aria-labelledby="cta-title">
     <h2 id="cta-title" set:html={accent(d.cta.heading, d.cta.accent)} />
     <div class="aside">
       <p>{d.cta.sub}</p>
@@ -25,13 +28,15 @@ const d = t(lang);
         <a class="txt" href="#indir" data-other-systems>{d.hero.other}<Icon name="arrow-right" size={14} /></a>
       </div>
     </div>
-  </section>
+  </section>}
 
   <div class="bar wrap">
     <nav class="links" aria-label="Perde">
-      <a href="#indir">{d.footer.links.download}</a>
+      <a href={compact ? `/${lang}/#indir` : "#indir"}>{d.footer.links.download}</a>
       <a href={releasesPage}>{d.footer.links.releases}</a>
       <a href={issuesPage}>{d.footer.links.issues}</a>
+      <a href={pagePath("support", lang)}>{d.footer.links.support}</a>
+      <a href={pagePath("privacy", lang)}>{d.footer.links.privacy}</a>
       <a class="gh" href={`https://github.com/${repo}`}><Icon name="github" size={16} />{d.footer.links.github}</a>
     </nav>
     <p class="made"><a href="https://github.com/kutluhangil">{d.footer.made}</a> · © 2026 Kutluhan Gül</p>
@@ -53,6 +58,13 @@ const d = t(lang);
     overflow: hidden;
     border-top: 1px solid var(--line);
     padding-top: clamp(72px, 9vw, 128px);
+  }
+  .compact {
+    padding-top: 0;
+  }
+  .compact .bar {
+    margin-top: 0;
+    border-top: 0;
   }
   .closing {
     display: grid;

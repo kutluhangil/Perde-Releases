@@ -189,7 +189,7 @@ export const tr = {
     sub: 'Klasörünü seç, gerisini Perde yapar.',
   },
   footer: {
-    links: { download: 'İndir', releases: 'Sürümler', issues: 'Sorun bildir', github: 'GitHub' },
+    links: { download: 'İndir', releases: 'Sürümler', issues: 'Sorun bildir', support: 'Destek', privacy: 'Gizlilik', github: 'GitHub' },
     made: 'kutluhangil yaptı',
     tmdb: 'Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.',
     fictional: 'Film bilgileri ve görseller TMDB’den gelir; afişler hak sahiplerine aittir. Turdaki dosya adları örnektir.',

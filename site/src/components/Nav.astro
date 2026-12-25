@@ -7,8 +7,10 @@ import { repo } from '../data/release';
 
 interface Props {
   lang: Lang;
+  /** Alt sayfada bölüm menüsü yoktur; dil düğmesi aynı sayfanın öbür dildekine gider. */
+  paths?: Record<Lang, string>;
 }
-const { lang } = Astro.props;
+const { lang, paths } = Astro.props;
 const d = t(lang);
 const other = otherLang(lang);
 const items = [
@@ -21,10 +23,10 @@ const items = [
 ] as const;
 ---
 
-<header class="site-nav" data-site-nav>
+<header class:list={["site-nav", { plain: paths }]} data-site-nav>
   <a class="brand" href={`/${lang}/`} aria-label="Perde">Perde<span aria-hidden="true">®</span></a>
 
-  <nav class="nimbus-nav" data-liquid-nav data-tone="light" data-gl="on" aria-label={d.nav.label}>
+  {!paths && <nav class="nimbus-nav" data-liquid-nav data-tone="light" data-gl="on" aria-label={d.nav.label}>
     <span class="nimbus-glass" aria-hidden="true"></span>
     <canvas class="nimbus-water" aria-hidden="true"></canvas>
     <span class="nimbus-drop" aria-hidden="true"></span>
@@ -46,11 +48,11 @@ const items = [
         </a>
       ))
     }
-  </nav>
+  </nav>}
 
   <div class="tools">
     <a class="tool glass" href={`https://github.com/${repo}`} aria-label={d.nav.github} title={d.nav.github}><Icon name="github" size={18} /></a>
-    <a class="tool glass lang" href={`/${other}/`} hreflang={other} lang={other} aria-label={d.nav.languageLabel} data-lang-switch={other}
+    <a class="tool glass lang" href={paths?.[other] ?? `/${other}/`} hreflang={other} lang={other} aria-label={d.nav.languageLabel} data-lang-switch={other}
       >{other.toUpperCase()}</a
     >
     <button class="tool glass" type="button" data-theme-toggle data-label-light={d.nav.themeLight} data-label-dark={d.nav.themeDark} aria-label={d.nav.themeDark}>
@@ -71,6 +73,9 @@ const items = [
     gap: 16px;
     padding: 18px max(var(--gutter), (100% - var(--max)) / 2) 0;
     pointer-events: none;
+  }
+  .site-nav.plain {
+    grid-template-columns: 1fr auto;
   }
   .site-nav > * {
     pointer-events: auto;

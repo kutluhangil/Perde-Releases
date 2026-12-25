@@ -1,0 +1,119 @@
+---
+// Gizlilik ve destek: /tr/gizlilik/, /en/privacy/, /tr/destek/, /en/support/
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { accent } from '../../lib/accent';
+import { issuesPage } from '../../data/release';
+import { languages, type Lang } from '../../i18n';
+import { pagePath, pages, type PageId } from '../../i18n/pages';
+
+export function getStaticPaths() {
+  return (Object.keys(pages) as PageId[]).flatMap((id) => languages.map((lang) => ({ params: { lang, page: pages[id][lang].slug }, props: { id } })));
+}
+const { id } = Astro.props as { id: PageId };
+const lang = Astro.params.lang as Lang;
+const page = pages[id][lang];
+const paths = { tr: pagePath(id, 'tr'), en: pagePath(id, 'en') };
+---
+
+<Base lang={lang} page={{ title: page.title, description: page.description, paths }}>
+  <Nav lang={lang} paths={paths} />
+  <main id="main" class="wrap doc">
+    <header>
+      <p class="eyebrow">{page.eyebrow}</p>
+      <h1 set:html={accent(page.heading, page.accent)} />
+      <div class="intro">
+        <p>{page.intro}</p>
+        {page.issues && <a class="btn" href={issuesPage}>{page.issues}<Icon name="arrow-up-right" size={16} /></a>}
+        {page.updated && <p class="updated">{page.updated}</p>}
+      </div>
+    </header>
+    {
+      page.sections.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          <div class="body">
+            {s.text?.map((p) => <p>{p}</p>)}
+            {s.list && (
+              <dl>
+                {s.list.map(([term, detail]) => (
+                  <div>
+                    <dt>{term}</dt>
+                    <dd>{detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </main>
+  <Footer lang={lang} compact />
+</Base>
+
+<script>
+  import '../../scripts/shell';
+</script>
+
+<style>
+  .doc {
+    padding-top: clamp(128px, 16vw, 208px);
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+  header {
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+    max-width: 56ch;
+    margin-top: 28px;
+    font-size: 1.125rem;
+    color: var(--ink-2);
+  }
+  .updated {
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+  section {
+    display: grid;
+    gap: 16px clamp(24px, 5vw, 72px);
+    padding-block: clamp(28px, 3.4vw, 44px);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .body {
+    display: grid;
+    gap: 16px;
+    max-width: 68ch;
+    color: var(--ink-2);
+  }
+  dl {
+    display: grid;
+    gap: 16px;
+  }
+  dt {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

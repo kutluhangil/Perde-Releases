@@ -190,7 +190,7 @@ export const en: Dict = {
     sub: 'Choose your folder, Perde does the rest.',
   },
   footer: {
-    links: { download: 'Download', releases: 'Releases', issues: 'Report an issue', github: 'GitHub' },
+    links: { download: 'Download', releases: 'Releases', issues: 'Report an issue', support: 'Support', privacy: 'Privacy', github: 'GitHub' },
     made: 'made by kutluhangil',
     tmdb: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
     fictional: 'Film details and images come from TMDB; posters belong to their owners. File names in the tour are examples.',
