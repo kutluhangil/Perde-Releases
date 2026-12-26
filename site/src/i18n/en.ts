@@ -30,7 +30,7 @@ export const en: Dict = {
     download: { macos: 'Download for macOS', windows: 'Download for Windows', linux: 'Download for Linux', phone: 'Get it for your computer' },
     soon: 'Windows x64 version coming soon',
     other: 'Other systems',
-    meta: 'No account · no ads · nothing locked',
+    meta: 'Downloads from GitHub · no account · no ads · nothing locked',
     hint: 'Move across the posters',
     hintTouch: 'Touch the posters',
     alt: 'A fan of posters from the films in the tour',
@@ -163,8 +163,25 @@ export const en: Dict = {
         tip: 'The AppImage is one file with libmpv inside: make it executable and run it. For the .deb: sudo apt install ./perde_amd64.deb',
       },
     ],
+    source: 'Downloads from GitHub',
     updates: 'When a new version is out, the app tells you within seconds.',
-    all: 'All releases and notes',
+    checksums: 'SHA-256 checksums',
+    all: 'All releases on GitHub',
+    stores: {
+      label: 'Stores',
+      appStore: {
+        name: 'Mac App Store',
+        soon: 'In review',
+        text: 'Waiting for Apple’s approval. Once it is out you can install it from here, with updates through the store.',
+        live: 'Open in the App Store',
+        liveText: 'One click to install, updates through the store. Needs macOS 26 and Apple Silicon.',
+      },
+      android: {
+        name: 'Android',
+        soon: 'Planned',
+        text: 'There is no Android version yet. When it is ready, the Google Play link will be here.',
+      },
+    },
   },
   faq: {
     eyebrow: '05 — Questions',
@@ -174,6 +191,7 @@ export const en: Dict = {
     ask: 'Ask a question',
     items: [
       ['Is Perde really free?', 'Yes. No subscription, no trial, no locked features. It does not ask for an account either.'],
+      ['Where can I download it?', 'The macOS, Windows and Linux installers on this page come from GitHub Releases. The Download section shows where the Mac App Store and Android versions stand.'],
       ['Does it need the internet?', 'Not to watch your films. Posters, details and subtitles need a connection the first time; after that they are stored on your computer.'],
       ['Does it touch my files?', 'It only reads them. You start actions like library cleanup or deleting, and files always go to the Trash first.'],
       ['My Mac says “Apple could not verify Perde”.', 'This version is not signed with an Apple Developer ID yet. Click System Settings › Privacy & Security › Open Anyway once and it will not ask again. A signed version is on the way.'],

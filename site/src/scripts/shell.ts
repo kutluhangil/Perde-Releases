@@ -131,7 +131,9 @@ detect().then(({ os, arm }) => {
     const label = a.matches('[data-download-label]') ? a.querySelector('span') : null;
     if (label && labels[os]) label.textContent = phone ? labels.phone : file ? labels[os] : labels.soon;
   });
-  document.querySelectorAll<HTMLElement>('[data-platform]').forEach((el) => el.toggleAttribute('data-yours', el.dataset.platform === os));
+  // Android tarayıcısı kendini Linux olarak tanıtır; telefonda bilgisayar kartı öne çıkmaz.
+  const platform = phone ? (/android/i.test(navigator.userAgent) ? 'android' : null) : os;
+  document.querySelectorAll<HTMLElement>('[data-platform]').forEach((el) => el.toggleAttribute('data-yours', el.dataset.platform === platform));
   document.dispatchEvent(new CustomEvent('perde:os', { detail: os }));
 });
 

@@ -101,14 +101,16 @@ if (root) {
     setTimeout(() => (image.src = src), swapping ? 280 : 0);
   }
 
-  new ResizeObserver(() => {
+  // İçerik de izlenir: yazı tipi ya da stil geç gelince metin bloğu boy değiştirir, kökün ölçüsü aynı kalır.
+  const observer = new ResizeObserver(() => {
     const next = root.clientWidth < 640;
     if (next !== mobile) {
       mobile = next;
       load();
     }
     relayout();
-  }).observe(root);
+  });
+  for (const el of [root, navspace, content]) observer.observe(el);
   new IntersectionObserver(([e]) => engine?.setVisible(e.isIntersecting && !document.hidden)).observe(root);
   document.addEventListener('visibilitychange', () => engine?.setVisible(!document.hidden));
   reduced.addEventListener('change', () => engine?.setOptions({ reducedMotion: reduced.matches }));
