@@ -5,7 +5,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Icon from '../../components/Icon.astro';
 import { accent } from '../../lib/accent';
-import { issuesPage } from '../../data/release';
+import { issuesPage, supportEmail } from '../../data/release';
 import { languages, type Lang } from '../../i18n';
 import { pagePath, pages, type PageId } from '../../i18n/pages';
 
@@ -26,7 +26,12 @@ const paths = { tr: pagePath(id, 'tr'), en: pagePath(id, 'en') };
       <h1 set:html={accent(page.heading, page.accent)} />
       <div class="intro">
         <p>{page.intro}</p>
-        {page.issues && <a class="btn" href={issuesPage}>{page.issues}<Icon name="arrow-up-right" size={16} /></a>}
+        {page.issues && (
+          <div class="contact">
+            <a class="btn" href={issuesPage}>{page.issues}<Icon name="arrow-up-right" size={16} /></a>
+            <a class="txt" href={`mailto:${supportEmail}?subject=Perde`}>{supportEmail}</a>
+          </div>
+        )}
         {page.updated && <p class="updated">{page.updated}</p>}
       </div>
     </header>
@@ -79,6 +84,12 @@ const paths = { tr: pagePath(id, 'tr'), en: pagePath(id, 'en') };
     margin-top: 28px;
     font-size: 1.125rem;
     color: var(--ink-2);
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
   }
   .updated {
     font-size: 0.875rem;

@@ -2,6 +2,8 @@
 export const repo = 'kutluhangil/Perde-Releases';
 export const releasesPage = `https://github.com/${repo}/releases`;
 export const issuesPage = `https://github.com/${repo}/issues`;
+/** Uygulamadaki Geri bildirim adresiyle aynı (PerdeCore/Feedback/FeedbackMail.swift). */
+export const supportEmail = 'kutluhangul@windowslive.com';
 export const downloadUrl = (file: string) => `https://github.com/${repo}/releases/latest/download/${file}`;
 
 export type Release = { version: string; date: string; assets: Record<string, number> };

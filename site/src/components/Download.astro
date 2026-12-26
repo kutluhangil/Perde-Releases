@@ -1,6 +1,6 @@
 ---
 // İndirme: her sistem bir kart; ziyaretçinin sistemi (scripts/shell.ts) öne çıkar. Dosyalar sabit adlı Releases bağlantıları.
-// Altta mağazalar: yayında olmayan mağaza bağlantı değildir, yalnız durumunu yazar (data/stores.ts).
+// Altta Mac App Store: yayında değilken bağlantı vermez, yalnız durumunu yazar (data/stores.ts).
 import Icon from './Icon.astro';
 import { accent } from '../lib/accent';
 import { t, type Lang } from '../i18n';
@@ -13,7 +13,7 @@ interface Props {
 }
 const { lang, release } = Astro.props;
 const d = t(lang).platforms;
-const { appStore, android } = d.stores;
+const { appStore } = d;
 const storeUrl = await appStoreUrl();
 const size = (file: string) => {
   const bytes = release.assets[file];
@@ -56,26 +56,17 @@ const date = new Intl.DateTimeFormat(t(lang).locale, { day: 'numeric', month: 'l
       }
     </ul>
 
-    <ul class="stores" aria-label={d.stores.label} data-reveal>
-      <li class="store" data-store="app-store">
-        <Icon name="bag" size={26} />
-        <div>
-          <h3>
-            <span lang="en">{appStore.name}</span>
-            {!storeUrl && <small class="state">{appStore.soon}</small>}
-          </h3>
-          <p>{storeUrl ? appStore.liveText : appStore.text}</p>
-          {storeUrl && <a class="txt" href={storeUrl}>{appStore.live}<Icon name="arrow-up-right" size={14} /></a>}
-        </div>
-      </li>
-      <li class="store" data-store="android" data-platform="android">
-        <Icon name="phone" size={26} />
-        <div>
-          <h3><span lang="en">{android.name}</span><small class="state">{android.soon}</small></h3>
-          <p>{android.text}</p>
-        </div>
-      </li>
-    </ul>
+    <div class="store" data-store="app-store" data-reveal>
+      <Icon name="bag" size={26} />
+      <div>
+        <h3>
+          <span lang="en">{appStore.name}</span>
+          {!storeUrl && <small class="state">{appStore.soon}</small>}
+        </h3>
+        <p>{storeUrl ? appStore.liveText : appStore.text}</p>
+      </div>
+      {storeUrl && <a class="btn" href={storeUrl}>{appStore.live}<Icon name="arrow-up-right" size={16} /></a>}
+    </div>
 
     <p class="foot" data-reveal>
       <span>{d.version} {release.version} · {d.released} {date}</span>
@@ -177,28 +168,17 @@ const date = new Intl.DateTimeFormat(t(lang).locale, { day: 'numeric', month: 'l
     line-height: 1.5;
     color: var(--ink-3);
   }
-  .stores {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 20px);
-    margin-top: clamp(12px, 1.6vw, 20px);
-    list-style: none;
-    padding: 0;
-  }
-  @media (max-width: 900px) {
-    .stores {
-      grid-template-columns: 1fr;
-    }
-  }
   .store {
     display: flex;
+    flex-wrap: wrap;
+    margin-top: clamp(12px, 1.6vw, 20px);
     gap: 16px;
     padding: clamp(20px, 2vw, 26px) clamp(22px, 2.4vw, 30px);
     border-radius: var(--radius);
     box-shadow: inset 0 0 0 1px var(--line-2);
   }
-  .store[data-yours] {
-    box-shadow: inset 0 0 0 1.5px var(--ink);
+  .store > div {
+    flex: 1 1 220px;
   }
   .store > :global(svg) {
     flex: none;
@@ -217,9 +197,6 @@ const date = new Intl.DateTimeFormat(t(lang).locale, { day: 'numeric', month: 'l
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--ink-2);
-  }
-  .store .txt {
-    margin-top: 12px;
   }
   .state {
     padding: 4px 10px;

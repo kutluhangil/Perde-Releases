@@ -33,3 +33,10 @@ test('ana sayfanın altından gizlilik ve desteğe gidilir', async ({ page }) =>
   await page.locator('footer .links a').first().click();
   await expect(page).toHaveURL(/\/tr\/#indir$/);
 });
+
+test('destek sayfasında e-posta adresi var', async ({ page }) => {
+  for (const path of ['/tr/destek/', '/en/support/']) {
+    await page.goto(path);
+    await expect(page.locator('main a[href^="mailto:"]')).toBeVisible();
+  }
+});

@@ -141,6 +141,7 @@ export const pages: Record<PageId, Record<Lang, Page>> = {
           heading: 'Bana ulaş',
           list: [
             ['Uygulamadan', 'Kenar çubuğunda “Geri bildirim”e tıkla, yaz, gönder. Sürüm ve sistem bilgisi kendiliğinden eklenir; e-posta uygulamandan gider, yanıt da oraya gelir.'],
+            ['E-postayla', 'Uygulama açılmıyorsa yukarıdaki adrese yaz.'],
             ['GitHub’dan', 'Hata ve istekler için herkese açık sorun kaydı aç. Kişisel bilgi yazma.'],
           ],
         },
@@ -174,6 +175,7 @@ export const pages: Record<PageId, Record<Lang, Page>> = {
           heading: 'Reach me',
           list: [
             ['From the app', 'Click “Feedback” in the sidebar, write, send. The version and system are added for you; it goes out from your mail app and the reply comes back there.'],
+            ['By email', 'If the app won’t open, write to the address above.'],
             ['On GitHub', 'Open a public issue for bugs and requests. Please leave out personal details.'],
           ],
         },

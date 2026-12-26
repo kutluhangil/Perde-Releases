@@ -11,7 +11,7 @@ const files = [
 ];
 
 for (const lang of ['tr', 'en']) {
-  test(`${lang}: her kurulum GitHub Releases'e, mağazalar durumuna bağlanır`, async ({ page }, info) => {
+  test(`${lang}: her kurulum GitHub Releases'e, App Store durumuna bağlanır`, async ({ page }, info) => {
     await page.goto(`/${lang}/`);
     const section = page.locator('#indir');
     for (const file of files) {
@@ -19,21 +19,13 @@ for (const lang of ['tr', 'en']) {
     }
     await expect(section.locator('.source')).toHaveCount(3);
 
-    // Yayında olmayan mağaza bağlantı vermez; yayındaysa durum etiketi yerine bağlantı çıkar.
+    // Yayında değilken App Store bağlantı vermez; yayındaysa durum etiketi yerine bağlantı çıkar.
     const appStore = section.locator('[data-store="app-store"]');
     const live = await appStore.locator('a[href^="https://apps.apple.com/app/id"]').count();
     await expect(appStore.locator('.state')).toHaveCount(live ? 0 : 1);
-    const android = section.locator('[data-store="android"]');
-    await expect(android.locator('.state')).toBeVisible();
-    await expect(android.locator('a')).toHaveCount(0);
 
-    // Telefonda (Android) bilgisayar kartı değil Android kartı öne çıkar.
-    if (info.project.name === 'mobile') {
-      await expect(android).toHaveAttribute('data-yours', '');
-      await expect(section.locator('.card[data-yours]')).toHaveCount(0);
-    } else {
-      await expect(section.locator('.card[data-yours]')).toHaveCount(1);
-    }
+    // Ziyaretçinin sistemi öne çıkar; telefonda hiçbir bilgisayar kartı öne çıkmaz.
+    await expect(section.locator('.card[data-yours]')).toHaveCount(info.project.name === 'mobile' ? 0 : 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

@@ -40,12 +40,7 @@ Every installer is on GitHub: pick your system below, or open **[Releases](https
 
 [`SHA256SUMS.txt`](https://github.com/kutluhangil/Perde-Releases/releases/latest/download/SHA256SUMS.txt) lists the checksum of every file.
 
-### Stores
-
-| Store | Status |
-|---|---|
-| **Mac App Store** | In Apple's review, as "Perde: Film Library" ("Perde: Film Arşivi" in Turkish). The link comes here when it is approved |
-| **Google Play** | No Android version yet; it is planned |
+**Mac App Store:** in Apple's review, as "Perde: Film Library" ("Perde: Film Arşivi" in Turkish). The link comes here when it is approved.
 
 ## Install
 
@@ -132,7 +127,7 @@ to the exact file by its hash.
 Perde, diskindeki film klasörünü Apple TV benzeri bir kütüphaneye çeviren ücretsiz bir uygulama. Canlı tur ve ayrıntılar: [perde.kutluhangil.dev](https://perde.kutluhangil.dev/tr/). Afişler, özetler,
 puanlar ve Türkçe altyazılar kendiliğinden gelir; hesap, abonelik ya da takip yok. Kurulum dosyaları yukarıdaki
 **Download** tablosunda ve [Releases](https://github.com/kutluhangil/Perde-Releases/releases/latest) sayfasında:
-Mac için DMG, Linux için AppImage ve .deb, Windows 11 ARM64 için kurulum dosyası (x64 yakında). Mac App Store sürümü Apple incelemesinde; Android sürümü henüz yok, planlanıyor.
+Mac için DMG, Linux için AppImage ve .deb, Windows 11 ARM64 için kurulum dosyası (x64 yakında). Mac App Store sürümü Apple incelemesinde.
 Yeni sürüm çıkınca uygulama haber verir;
 **Ayarlar › Hakkında › Güncellemeleri denetle** ile sisteme uygun dosyayı açar. Mac'te ilk açılışta "Apple doğrulayamadı"
 uyarısı çıkarsa **Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç**'a bas.

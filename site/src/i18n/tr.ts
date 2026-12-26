@@ -166,20 +166,12 @@ export const tr = {
     updates: 'Yeni sürüm çıkınca uygulama birkaç saniye içinde haber verir.',
     checksums: 'SHA-256 özetleri',
     all: 'GitHub’da tüm sürümler',
-    stores: {
-      label: 'Mağazalar',
-      appStore: {
-        name: 'Mac App Store',
-        soon: 'İncelemede',
-        text: 'Apple’ın onayını bekliyor. Çıkınca buradan kurulacak; güncellemeler de mağazadan gelecek.',
-        live: 'App Store’da aç',
-        liveText: 'Tek tıkla kurulur, güncellemeler mağazadan gelir. macOS 26 ve Apple Silicon ister.',
-      },
-      android: {
-        name: 'Android',
-        soon: 'Planlanıyor',
-        text: 'Henüz Android sürümü yok. Hazır olduğunda Google Play bağlantısı burada olacak.',
-      },
+    appStore: {
+      name: 'Mac App Store',
+      soon: 'İncelemede',
+      text: 'Apple’ın onayını bekliyor. Çıkınca buradan kurulacak; güncellemeler de mağazadan gelecek.',
+      live: 'App Store’da aç',
+      liveText: 'Tek tıkla kurulur, güncellemeler mağazadan gelir. macOS 26 ve Apple Silicon ister.',
     },
   },
   faq: {
@@ -190,7 +182,7 @@ export const tr = {
     ask: 'Soru sor',
     items: [
       ['Perde gerçekten ücretsiz mi?', 'Evet. Abonelik, deneme süresi ya da kilitli özellik yok. Hesap da istemez.'],
-      ['Nereden indirebilirim?', 'macOS, Windows ve Linux kurulumları bu sayfadan, GitHub Releases üzerinden iner. Mac App Store ve Android’in güncel durumu İndir bölümünde yazar.'],
+      ['Nereden indirebilirim?', 'macOS, Windows ve Linux kurulumları bu sayfadan, GitHub Releases üzerinden iner. Mac App Store sürümünün güncel durumu İndir bölümünde yazar.'],
       ['İnternet gerekiyor mu?', 'Filmlerini izlemek için hayır. Afiş, bilgi ve altyazı ilk kez getirilirken bağlantı gerekir; gelenler bilgisayarında saklanır.'],
       ['Dosyalarıma dokunuyor mu?', 'Yalnız okur. Kütüphane düzeni ya da silme gibi işlemleri sen başlatırsın ve dosyalar her zaman önce Çöp’e gider.'],
       ['Mac “Apple doğrulayamadı” diyor.', 'Bu sürüm henüz Apple Developer ID ile imzalı değil. Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç’a bir kez bas, bir daha sormaz. İmzalı sürüm yolda.'],

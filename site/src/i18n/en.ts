@@ -167,20 +167,12 @@ export const en: Dict = {
     updates: 'When a new version is out, the app tells you within seconds.',
     checksums: 'SHA-256 checksums',
     all: 'All releases on GitHub',
-    stores: {
-      label: 'Stores',
-      appStore: {
-        name: 'Mac App Store',
-        soon: 'In review',
-        text: 'Waiting for Apple’s approval. Once it is out you can install it from here, with updates through the store.',
-        live: 'Open in the App Store',
-        liveText: 'One click to install, updates through the store. Needs macOS 26 and Apple Silicon.',
-      },
-      android: {
-        name: 'Android',
-        soon: 'Planned',
-        text: 'There is no Android version yet. When it is ready, the Google Play link will be here.',
-      },
+    appStore: {
+      name: 'Mac App Store',
+      soon: 'In review',
+      text: 'Waiting for Apple’s approval. Once it is out you can install it from here, with updates through the store.',
+      live: 'Open in the App Store',
+      liveText: 'One click to install, updates through the store. Needs macOS 26 and Apple Silicon.',
     },
   },
   faq: {
@@ -191,7 +183,7 @@ export const en: Dict = {
     ask: 'Ask a question',
     items: [
       ['Is Perde really free?', 'Yes. No subscription, no trial, no locked features. It does not ask for an account either.'],
-      ['Where can I download it?', 'The macOS, Windows and Linux installers on this page come from GitHub Releases. The Download section shows where the Mac App Store and Android versions stand.'],
+      ['Where can I download it?', 'The macOS, Windows and Linux installers on this page come from GitHub Releases. The Download section shows where the Mac App Store version stands.'],
       ['Does it need the internet?', 'Not to watch your films. Posters, details and subtitles need a connection the first time; after that they are stored on your computer.'],
       ['Does it touch my files?', 'It only reads them. You start actions like library cleanup or deleting, and files always go to the Trash first.'],
       ['My Mac says “Apple could not verify Perde”.', 'This version is not signed with an Apple Developer ID yet. Click System Settings › Privacy & Security › Open Anyway once and it will not ask again. A signed version is on the way.'],
